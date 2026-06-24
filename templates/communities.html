@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Communities — NeonFriends{% endblock %}
+{% block page %}communities{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="glass p-4 rounded-xl">
+    <h3 class="panel-title">Communities</h3>
+    <p class="muted">Clusters detected in your network.</p>
+    <div class="mt-4 grid md:grid-cols-3 gap-4" id="communities-list">
+      <div class="glass p-4 rounded-lg">Community 1 — 120 members</div>
+      <div class="glass p-4 rounded-lg">Community 2 — 84 members</div>
+      <div class="glass p-4 rounded-lg">Community 3 — 46 members</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

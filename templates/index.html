@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NeonFriends AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div id="particles-bg"></div>
+
+<header class="navbar">
+
+<div class="logo">
+🚀 NeonFriends AI
+</div>
+
+<nav>
+
+<a href="/">Home</a>
+
+<a href="#graph-section">Graph</a>
+
+<a href="#analytics-section">Analytics</a>
+
+<a href="#recommend-section">Recommendations</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>
+Social Network Friend Recommendation Using Graphs
+</h1>
+
+<p>
+AI Powered Friend Recommendation using Network Analysis,
+Graph Algorithms, Mutual Friends and Location Intelligence.
+</p>
+
+<div class="search-box">
+
+<input
+id="search-input"
+type="text"
+placeholder="Search User Name">
+
+<button id="search-btn">
+Recommend Friends
+</button>
+
+</div>
+
+<div id="suggestions"></div>
+
+</section>
+
+<section class="stats-grid">
+
+<div class="stat-card">
+
+<h2 id="stat-users">0</h2>
+
+<p>Total Users</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="stat-conns">0</h2>
+
+<p>Total Connections</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="stat-density">0</h2>
+
+<p>Network Density</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="stat-comms">0</h2>
+
+<p>Communities</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 id="stat-rec">0</h2>
+
+<p>Recommendations</p>
+
+</div>
+
+</section>
+
+<section id="graph-section" class="main-layout">
+
+<div class="left-panel">
+
+<h2>🔥 Trending Users</h2>
+
+<div id="trending">
+
+Loading...
+
+</div>
+
+</div>
+
+<div class="center-panel">
+
+<h2>🌐 Graph Visualization</h2>
+
+<div id="network"></div>
+
+<div class="controls">
+
+<button data-action="fit">
+Fit Graph
+</button>
+
+<button id="zoom-in">
+Zoom In
+</button>
+
+<button id="zoom-out">
+Zoom Out
+</button>
+
+</div>
+
+</div>
+
+<div id="recommend-section" class="right-panel">
+
+<h2>🤖 Friend Recommendations</h2>
+
+<div id="recommendations">
+
+No Recommendations Yet
+
+</div>
+
+</div>
+
+</section>
+
+<section id="analytics-section" class="analytics">
+
+<div class="chart-card">
+
+<h2>Location Analytics</h2>
+
+<canvas id="chart-users"></canvas>
+
+</div>
+
+</section>
+
+<template id="rec-card-tpl">
+
+<div class="rec-card">
+
+<div class="avatar"></div>
+
+<div class="rec-content">
+
+<div class="rec-name">
+
+Name
+
+</div>
+
+<div class="rec-meta">
+
+Location • Interests
+
+</div>
+
+</div>
+
+<div class="score-num">
+
+95%
+
+</div>
+
+</div>
+
+</template>
+
+<div id="profile-modal" hidden>
+
+<div id="modal-body"></div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

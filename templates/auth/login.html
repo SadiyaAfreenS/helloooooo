@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Login — NeonFriends{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-md w-full glass p-8 rounded-2xl">
+    <h2 class="text-2xl font-bold mb-2">Sign in to NeonFriends</h2>
+    <form method="post" action="" class="space-y-4">
+      <div>
+        <label class="block text-sm muted">Email or username</label>
+        <input name="email" type="text" placeholder="you@example.com" required class="w-full mt-2 p-3 rounded-lg bg-white/5" />
+      </div>
+      <div>
+        <label class="block text-sm muted">Password</label>
+        <input name="password" type="password" placeholder="••••••" required class="w-full mt-2 p-3 rounded-lg bg-white/5" />
+      </div>
+      <div class="flex items-center gap-3">
+        <button class="primary-btn" type="submit">Login</button>
+        <a href="/auth/register" class="muted">Create account</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

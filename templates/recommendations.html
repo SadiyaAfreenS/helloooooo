@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Recommendations — NeonFriends{% endblock %}
+{% block page %}recommendations{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="glass p-4 rounded-xl">
+    <div class="flex items-center justify-between">
+      <h3 class="panel-title">Friend Recommendations</h3>
+      <div class="muted small">Personalized matches</div>
+    </div>
+
+    <div class="mt-4">
+      <div id="recommendations" class="space-y-4">
+        <!-- JS will populate recommendation cards here -->
+      </div>
+    </div>
+
+    <template id="rec-card-tpl">
+      <div class="rec-card glass p-4 rounded-xl flex items-start gap-4">
+        <div class="rec-left">
+          <div class="avatar rec-avatar" style="width:72px;height:72px;background-size:cover;border-radius:12px"></div>
+        </div>
+        <div class="rec-body flex-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="rec-name text-lg font-bold">Name</div>
+              <div class="rec-meta muted small">Location • mutual • shared</div>
+            </div>
+            <div class="rec-score text-right">
+              <div class="score-num text-2xl font-extrabold">86%</div>
+              <div class="small muted">Similarity</div>
+            </div>
+          </div>
+          <div class="mt-3 flex items-center gap-3">
+            <button class="connect-btn primary-btn px-4 py-2">Connect</button>
+            <button class="ignore-btn px-3 py-2 rounded-md border border-white/5">Ignore</button>
+          </div>
+          <div class="mt-3 small muted">Shared skills: <span class="shared-skills">AI, Data</span></div>
+          <div class="small muted">Shortest path: <span class="shortest-path">You → A → Them</span></div>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
+{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <div class="page-head">
+    <h2>Friend Recommendations</h2>
+    <p class="muted">Matches generated from graph analysis</p>
+  </div>
+
+  <div id="recommendations" class="rec-list">
+    <!-- JS will populate cards with confidence, mutual friends, score and actions -->
+  </div>
+</div>
+{% endblock %}

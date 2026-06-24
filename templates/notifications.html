@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <div class="page-head"><h2>Notifications</h2><p class="muted">Recent activity and alerts</p></div>
+  <div class="notifications-list">
+    {% for n in notifications %}
+      <div class="notification glass">
+        <div class="text">{{ n.text }}</div>
+        <div class="time muted">{{ n.created_at }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

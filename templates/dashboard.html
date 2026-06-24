@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% extends 'base.html' %}
+{% block title %}Dashboard — NeonFriends{% endblock %}
+{% block page %}dashboard{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="grid lg:grid-cols-3 gap-6">
+    <aside class="lg:col-span-1">
+      <div class="glass p-4 rounded-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-lg bg-white/5"></div>
+          <div>
+            <div class="font-bold">{{ session.get('username') or 'You' }}</div>
+            <div class="small muted">Member since 2024</div>
+          </div>
+        </div>
+        <div class="mt-4 space-y-2">
+          <a href="/profile" class="block">View profile</a>
+          <a href="/recommendations" class="block">Recommendations</a>
+          <a href="/network-graph" class="block">Network graph</a>
+        </div>
+      </div>
+      <div class="glass p-4 rounded-xl mt-4">
+        <div class="panel-title">Your Stats</div>
+        <div class="grid grid-cols-3 gap-2 mt-2">
+          <div class="text-center"><div class="big-count">{{ stats.total_friendships or '-' }}</div><div class="small muted">Connections</div></div>
+          <div class="text-center"><div class="big-count">{{ stats.total_users or '-' }}</div><div class="small muted">Users</div></div>
+          <div class="text-center"><div class="big-count">{{ stats.communities or '-' }}</div><div class="small muted">Communities</div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="lg:col-span-2">
+      <div class="glass p-4 rounded-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="panel-title">Feed</h3>
+          <div class="muted small">Personalized for you</div>
+        </div>
+        <div class="mt-4 space-y-4">
+          <div class="glass p-4 rounded-xl">Welcome to your professional dashboard — suggestions and updates will appear here.</div>
+          <div class="glass p-4 rounded-xl">Network highlights and suggested intros.</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mt-4">
+        <div class="glass p-4 rounded-xl">
+          <div class="panel-title">Connections growth</div>
+          <canvas id="chart-growth" height="160"></canvas>
+        </div>
+        <div class="glass p-4 rounded-xl">
+          <div class="panel-title">Top cities</div>
+          <canvas id="chart-users" height="160"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
+  </div>
+</div>
+{% endblock %}

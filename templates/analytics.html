@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Analytics — NeonFriends{% endblock %}
+{% block page %}analytics{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="md:col-span-2 glass p-4 rounded-xl">
+      <div class="panel-title">Network Growth</div>
+      <canvas id="chart-growth" height="220"></canvas>
+      <div class="grid grid-cols-2 gap-4 mt-4">
+        <div class="glass p-3 rounded-md"><div class="panel-title">Top Interests</div><canvas id="chart-interests" height="140"></canvas></div>
+        <div class="glass p-3 rounded-md"><div class="panel-title">Top Cities</div><canvas id="chart-cities" height="140"></canvas></div>
+      </div>
+    </div>
+    <aside class="glass p-4 rounded-xl">
+      <div class="panel-title">Summary Metrics</div>
+      <ul class="mt-3 space-y-2">
+        <li class="flex justify-between"><span class="muted">Total users</span><strong id="stat-users">—</strong></li>
+        <li class="flex justify-between"><span class="muted">Total connections</span><strong id="stat-conns">—</strong></li>
+        <li class="flex justify-between"><span class="muted">Communities</span><strong id="stat-comms">—</strong></li>
+      </ul>
+    </aside>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-hero">
+    <div class="auth-card glass">
+      <h1>Register</h1>
+      <form action="/auth/register" method="post" class="space-y-4">
+        <div>
+          <label class="block text-sm muted">Full name</label>
+          <input name="name" required class="w-full mt-2 p-3 rounded-lg bg-white/5 outline-none" placeholder="Your name">
+        </div>
+        <div>
+          <label class="block text-sm muted">Email</label>
+          <input name="email" type="email" required class="w-full mt-2 p-3 rounded-lg bg-white/5 outline-none" placeholder="you@company.com">
+        </div>
+        <div>
+          <label class="block text-sm muted">Password</label>
+          <input name="password" type="password" required class="w-full mt-2 p-3 rounded-lg bg-white/5 outline-none" placeholder="Choose a strong password">
+        </div>
+        <div>
+          <button type="submit" class="w-full primary-btn py-3 rounded-lg">Create account</button>
+        </div>
+      </form>
+      <div class="mt-6 text-center muted">Already have an account? <a href="/auth/login" class="text-white underline">Sign in</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

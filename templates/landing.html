@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Landing — NeonFriends{% endblock %}
+{% block page %}landing{% endblock %}
+{% block content %}
+<section class="container mx-auto py-16">
+  <div class="grid lg:grid-cols-2 gap-8 items-center">
+    <div class="space-y-6">
+      <h1 class="text-4xl font-extrabold glow-title">NeonFriends — Discover Powerful Connections</h1>
+      <p class="text-lg muted">We blend graph intelligence with beautiful UX to surface relationships that matter.</p>
+      <div class="flex gap-4">
+        <a href="/signup" class="primary-btn">Get Started</a>
+        <a href="/auth/login" class="px-4 py-2 rounded-md border border-white/5">Sign In</a>
+      </div>
+      <div class="grid grid-cols-3 gap-4 mt-6">
+        <div class="glass p-4 rounded-xl">
+          <h4 class="font-bold">Graph-driven</h4>
+          <p class="small muted">Find introductions via shared connections.</p>
+        </div>
+        <div class="glass p-4 rounded-xl">
+          <h4 class="font-bold">Interactive Map</h4>
+          <p class="small muted">Explore your social topology.</p>
+        </div>
+        <div class="glass p-4 rounded-xl">
+          <h4 class="font-bold">Analytics</h4>
+          <p class="small muted">Measure growth and engagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="glass p-6 rounded-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-sm muted">Users</div>
+            <div class="text-2xl font-bold" id="stat-users">—</div>
+          </div>
+          <div>
+            <div class="text-sm muted">Connections</div>
+            <div class="text-2xl font-bold" id="stat-conns">—</div>
+          </div>
+          <div>
+            <div class="text-sm muted">Communities</div>
+            <div class="text-2xl font-bold" id="stat-comms">—</div>
+          </div>
+        </div>
+        <div class="mt-4"><a class="btn" href="/network-graph">Explore Network</a></div>
+      </div>
+      <div id="mini-graph" class="mt-6 network h-56"></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

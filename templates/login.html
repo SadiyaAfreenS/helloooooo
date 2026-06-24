@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Login — NeonFriends{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-6">
+  <div class="max-w-md w-full glass p-8 rounded-2xl">
+    <div class="mb-6 text-center">
+      <h2 class="text-2xl font-extrabold">Welcome back</h2>
+      <p class="muted">Sign in to continue to NeonFriends</p>
+    </div>
+    <form action="/auth/login" method="post" class="space-y-4">
+      <div>
+        <label class="block text-sm muted">Email or username</label>
+        <input name="username" required class="w-full mt-2 p-3 rounded-lg bg-white/5 outline-none" placeholder="you@company.com">
+      </div>
+      <div>
+        <label class="block text-sm muted">Password</label>
+        <input name="password" type="password" required class="w-full mt-2 p-3 rounded-lg bg-white/5 outline-none" placeholder="••••••">
+      </div>
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2"><input type="checkbox"> Remember me</label>
+        <a href="/forgot-password" class="muted small">Forgot?</a>
+      </div>
+      <div>
+        <button type="submit" class="w-full primary-btn py-3 rounded-lg">Sign in</button>
+      </div>
+    </form>
+    <div class="mt-6 text-center muted">Don’t have an account? <a href="/auth/register" class="text-white underline">Get started</a></div>
+  </div>
+</div>
+{% endblock %}
+{% endblock %}

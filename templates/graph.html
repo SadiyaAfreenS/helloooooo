@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Graph — NeonFriends{% endblock %}
+{% block page %}graph{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="glass p-4 rounded-xl">
+    <div class="flex items-center justify-between">
+      <h3 class="panel-title">Network Graph</h3>
+      <div class="flex items-center gap-2">
+        <button data-action="fit" class="btn">Fit</button>
+        <button id="reset-graph" class="btn">Reload</button>
+        <button id="show-influencers" class="btn">Highlight</button>
+      </div>
+    </div>
+    <div id="network" class="network mt-4" style="height:720px"></div>
+  </div>
+</div>
+{% endblock %}

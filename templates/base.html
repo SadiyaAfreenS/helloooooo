@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>{% block title %}NeonFriends — Connect Smarter{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind (cdn) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { colors: { primary: '#7c3aed', accent: '#06b6d4' } } } }
+    </script>
+
+    <!-- Third-party libs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body data-page="{% block page %}{% endblock %}" class="min-h-screen bg-gradient-to-br from-slate-900 via-[#071029] to-black text-gray-100 font-inter">
+    <div id="ui-root" class="flex">
+      <div id="particles-bg" class="fixed inset-0 -z-10"></div>
+
+      <aside class="w-64 hidden lg:block p-4" id="app-sidebar">
+        <div class="flex items-center justify-between mb-6">
+          <a href="/" class="text-2xl font-bold text-white">NeonFriends</a>
+          <button id="sidebar-toggle" aria-label="Toggle sidebar" class="text-xl">☰</button>
+        </div>
+        <nav class="space-y-2">
+          <a href="/dashboard" class="block px-3 py-2 rounded-lg hover:bg-white/5">Dashboard</a>
+          <a href="/network-graph" class="block px-3 py-2 rounded-lg hover:bg-white/5">Network</a>
+          <a href="/recommendations" class="block px-3 py-2 rounded-lg hover:bg-white/5">Recommendations</a>
+          <a href="/analytics" class="block px-3 py-2 rounded-lg hover:bg-white/5">Analytics</a>
+          <a href="/communities" class="block px-3 py-2 rounded-lg hover:bg-white/5">Communities</a>
+          <a href="/settings" class="block px-3 py-2 rounded-lg hover:bg-white/5">Settings</a>
+        </nav>
+        <div class="mt-6">
+          {% if session.get('user_id') %}
+            <div class="text-sm">Signed in as <strong>{{ session.get('username') }}</strong></div>
+            <a href="/logout" class="mt-3 inline-block px-3 py-2 rounded bg-white/5">Logout</a>
+          {% else %}
+            <a href="/auth/login" class="inline-block px-3 py-2 rounded bg-white/5">Sign in</a>
+            <a href="/auth/register" class="ml-2 inline-block px-3 py-2 rounded bg-primary">Get started</a>
+          {% endif %}
+        </div>
+      </aside>
+
+      <div class="flex-1 min-h-screen flex flex-col">
+        <header class="flex items-center justify-between p-4 border-b border-white/5">
+          <div class="flex items-center gap-3">
+            <button id="mobile-menu-toggle" class="lg:hidden">☰</button>
+            <div class="relative">
+              <input id="search-input" name="q" placeholder="Search people, skills, locations..." class="w-80 bg-white/5 rounded-full pl-4 pr-10 py-2 outline-none focus:ring-2 focus:ring-primary" />
+              <button id="search-btn" class="absolute right-0 top-0 h-full px-3 text-sm text-gray-200 rounded-r-full">Search</button>
+              <i class="fa fa-search absolute right-20 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="btn-notif" class="p-2 rounded-full bg-white/5"><i class="fa fa-bell"></i></button>
+            <button id="btn-account" class="p-2 rounded-full bg-white/5"><i class="fa fa-user"></i></button>
+          </div>
+        </header>
+
+        <main id="site-main" class="p-6 flex-1 overflow-auto">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="space-y-2 mb-4">
+                {% for category, msg in messages %}
+                  <div class="p-3 rounded bg-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+        </main>
+
+        <footer class="p-4 border-t border-white/5 text-sm">
+          <div class="flex justify-between items-center">
+            <div>© {{ now().year }} NeonFriends</div>
+            <div class="space-x-3"><a href="/">Home</a><a href="/analytics">Analytics</a><a href="/settings">Settings</a></div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

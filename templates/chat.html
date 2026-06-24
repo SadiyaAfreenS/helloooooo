@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Chat — NeonFriends{% endblock %}
+{% block page %}chat{% endblock %}
+{% block content %}
+<div class="container mx-auto">
+  <div class="glass p-4 rounded-xl flex flex-col md:flex-row gap-4">
+    <aside class="w-full md:w-72 glass p-2 rounded-md">
+      <input placeholder="Search conversations" class="w-full p-2 rounded-md bg-white/5 mb-2" id="chat-search">
+      <div class="space-y-2" id="convo-list">
+        <div class="p-2 rounded-md hover:bg-white/5">Alex • 2 new</div>
+        <div class="p-2 rounded-md hover:bg-white/5">Maria</div>
+      </div>
+    </aside>
+    <main class="flex-1 glass p-4 rounded-md flex flex-col">
+      <div class="flex-1 overflow-auto" id="chat-window">
+        <div class="muted small">Select a conversation to start</div>
+      </div>
+      <div class="mt-3 flex gap-2">
+        <input id="chat-input" class="flex-1 p-3 rounded-lg bg-white/5" placeholder="Write a message...">
+        <button class="primary-btn px-4">Send</button>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

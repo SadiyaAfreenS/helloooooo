@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SocialGraph Friend Recommendation</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Vis Network library CDN for graph visualization -->
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span class="gradient-text">SocialGraph</span>
+        </div>
+      </div>
+      
+      <!-- User profile brief -->
+      <div class="sidebar-profile">
+        <div class="profile-avatar-container">
+          <img id="sidebar-avatar" src="" alt="Avatar" class="profile-avatar">
+        </div>
+        <div class="profile-name" id="sidebar-name">Loading...</div>
+        <div class="profile-location" id="sidebar-location">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="sidebar-loc-text">Offline</span>
+        </div>
+      </div>
+      
+      <!-- Menu Links -->
+      <ul class="sidebar-menu">
+        <li class="sidebar-item">
+          <div class="sidebar-link active" data-view="dashboard">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Overview</span>
+          </div>
+        </li>
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-view="recommendations">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <line x1="19" y1="8" x2="19" y2="14"></line>
+              <line x1="22" y1="11" x2="16" y2="11"></line>
+            </svg>
+            <span>Match Engine</span>
+          </div>
+        </li>
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-view="network">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+              <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+              <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+              <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+              <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+              <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+            </svg>
+            <span>Network Graph</span>
+          </div>
+        </li>
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-view="pathfinder">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="6" y1="3" x2="6" y2="15"></line>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="6" cy="18" r="3"></circle>
+              <path d="M18 9a9 9 0 0 1-9 9"></path>
+            </svg>
+            <span>Path Finder</span>
+          </div>
+        </li>
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-view="profile">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>My Profile</span>
+          </div>
+        </li>
+        <li class="sidebar-item">
+          <div class="sidebar-link" data-view="settings">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Settings</span>
+          </div>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <div class="sidebar-link" id="logout-btn" style="color: var(--accent-orange);">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Sign Out</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      
+      <!-- Top Content Header -->
+      <header class="content-header">
+        <div class="page-title">
+          <h2 id="page-heading">Overview</h2>
+          <p id="page-subheading">Social graph system monitoring and statistics</p>
+        </div>
+        <div class="header-actions">
+          <span class="connection-badge" id="db-status-badge">MongoDB Live</span>
+        </div>
+      </header>
+
+      <!-- TAB VIEW 1: DASHBOARD OVERVIEW -->
+      <section class="view-tab active" id="view-dashboard">
+        <!-- Stats cards grid -->
+        <div class="stats-grid">
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <h4>Total Network Users</h4>
+              <div class="stat-value" id="stat-users">-</div>
+            </div>
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <h4>Total Connections</h4>
+              <div class="stat-value" id="stat-connections">-</div>
+            </div>
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <h4>Network Density</h4>
+              <div class="stat-value" id="stat-density">-</div>
+            </div>
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+          </div>
+          
+          <div class="stat-card glass-panel">
+            <div class="stat-info">
+              <h4>Communities</h4>
+              <div class="stat-value" id="stat-communities">-</div>
+            </div>
+            <div class="stat-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Trending panels grid -->
+        <div class="trending-grid">
+          <!-- Panel A: Top Connected -->
+          <div class="trending-card glass-panel">
+            <h3>Top Connected Users</h3>
+            <div class="trending-list" id="trending-connected">
+              <!-- JS Injected -->
+              <p style="color: var(--text-secondary);">Loading ranking...</p>
+            </div>
+          </div>
+          
+          <!-- Panel B: Influencers by Betweenness -->
+          <div class="trending-card glass-panel">
+            <h3>Key Influencers <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-secondary);">(Betweenness)</span></h3>
+            <div class="trending-list" id="trending-influencers">
+              <!-- JS Injected -->
+              <p style="color: var(--text-secondary);">Loading ranking...</p>
+            </div>
+          </div>
+          
+          <!-- Panel C: Most Recommended -->
+          <div class="trending-card glass-panel">
+            <h3>Most Recommended Profiles</h3>
+            <div class="trending-list" id="trending-recommended">
+              <!-- JS Injected -->
+              <p style="color: var(--text-secondary);">Loading ranking...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB VIEW 2: FRIEND RECOMMENDATION (MATCH ENGINE) -->
+      <section class="view-tab" id="view-recommendations">
+        <div class="recs-header-actions">
+          <div class="search-filters">
+            <input type="text" id="filter-search" class="form-control" placeholder="Search by name..." style="max-width: 200px;">
+            <input type="text" id="filter-location" class="form-control" placeholder="Filter location..." style="max-width: 180px;">
+            <input type="text" id="filter-interest" class="form-control" placeholder="Filter interest..." style="max-width: 180px;">
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="btn-clear-filters" style="padding: 10px 15px;">Clear</button>
+          </div>
+        </div>
+        
+        <!-- Recommendations Grid -->
+        <div class="recs-grid" id="recommendations-container">
+          <!-- JS Injected Cards -->
+          <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+            <p style="color: var(--text-secondary);">Recalculating matches based on graph topology...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB VIEW 3: FRIEND NETWORK GRAPH -->
+      <section class="view-tab" id="view-network">
+        <div class="graph-viewport-wrapper glass-panel">
+          <!-- Overlay Selector for Centrality Metrics -->
+          <div class="overlay-selector">
+            <select id="graph-metric-select" class="form-control" style="background: rgba(16, 18, 26, 0.9); border-color: var(--accent-cyan); width: 220px;">
+              <option value="community">Color by: Detected Communities</option>
+              <option value="degree">Size by: Degree Centrality</option>
+              <option value="closeness">Size by: Closeness Centrality</option>
+              <option value="betweenness">Size by: Betweenness Centrality</option>
+              <option value="eigen">Size by: Eigenvector Centrality</option>
+            </select>
+          </div>
+          
+          <!-- Vis-Network interactive element -->
+          <div id="network-canvas"></div>
+          
+          <!-- Navigation Buttons on Canvas -->
+          <div class="graph-controls">
+            <button class="graph-control-btn" id="graph-zoom-in" title="Zoom In">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <button class="graph-control-btn" id="graph-zoom-out" title="Zoom Out">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+            <button class="graph-control-btn" id="graph-fit" title="Fit Network Window">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+            </button>
+          </div>
+
+          <!-- Color Legends overlay -->
+          <div class="graph-legend">
+            <div class="legend-title" id="legend-title-text">Communities</div>
+            <div class="legend-items" id="legend-colors-container">
+              <!-- Dynamically built by graph.js -->
+            </div>
+          </div>
+
+          <!-- Slide-over details panel of clicked user node -->
+          <div class="graph-side-panel glass-panel" id="graph-user-panel">
+            <div class="graph-side-panel-header">
+              <div class="profile-avatar-container" style="width: 54px; height: 54px; margin: 0;">
+                <img id="panel-user-avatar" src="" alt="Avatar" class="profile-avatar">
+              </div>
+              <div class="panel-close" id="panel-user-close">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </div>
+            </div>
+            <h3 id="panel-user-name" style="margin-bottom: 2px;">Name</h3>
+            <p id="panel-user-username" style="font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 8px;">@username</p>
+            <p id="panel-user-loc" style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px; display: flex; align-items: center; gap: 4px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Location</span>
+            </p>
+            <p id="panel-user-bio" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; border-bottom: 1px solid var(--border-glass); padding-bottom: 12px;">Bio text</p>
+            
+            <div style="margin-bottom: 16px;">
+              <span class="form-label" style="margin-bottom: 4px;">Interests</span>
+              <div id="panel-user-tags" class="rec-tags">
+                <!-- tags -->
+              </div>
+            </div>
+
+            <!-- Centrality overlay statistics -->
+            <div style="margin-bottom: 24px; background: rgba(255,255,255,0.02); padding: 12px; border-radius: 8px; border: 1px solid var(--border-glass);">
+              <span class="form-label" style="margin-bottom: 8px;">Network Centrality Metrics</span>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem; color: var(--text-secondary);">
+                <div>Degree Cent: <span id="panel-meta-degree" style="font-weight: 600; color: var(--text-primary);">0</span></div>
+                <div>Closeness Cent: <span id="panel-meta-closeness" style="font-weight: 600; color: var(--text-primary);">0</span></div>
+                <div>Betweenness Cent: <span id="panel-meta-betweenness" style="font-weight: 600; color: var(--text-primary);">0</span></div>
+                <div>Eigenvector Cent: <span id="panel-meta-eigen" style="font-weight: 600; color: var(--text-primary);">0</span></div>
+              </div>
+            </div>
+
+            <div id="panel-user-actions">
+              <!-- dynamic action buttons: Add Friend or Remove Friend -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB VIEW 4: SHORTEST PATH FINDER -->
+      <section class="view-tab" id="view-pathfinder">
+        <div class="path-finder-form glass-panel">
+          <h3>Network Distance Path Finder</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px;">Select two users to discover the shortest path and relationships connecting them in the social graph.</p>
+          
+          <div class="path-finder-inputs">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">Source User (Start)</label>
+              <select id="path-source-select" class="form-control">
+                <option value="">Choose start user...</option>
+              </select>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label">Destination User (Target)</label>
+              <select id="path-target-select" class="form-control">
+                <option value="">Choose target user...</option>
+              </select>
+            </div>
+            
+            <button class="btn btn-primary" id="btn-find-path" style="padding: 12px 24px;">Find Connection Path</button>
+          </div>
+        </div>
+
+        <!-- Path visual result chain -->
+        <div class="path-results glass-panel" id="path-results-panel">
+          <h3 id="path-results-title">Connection Chain</h3>
+          <div class="path-chain" id="path-chain-nodes">
+            <!-- Node -> Arrow -> Node dynamically injected -->
+          </div>
+          <div style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;" id="path-results-details">
+            Distance: 2 hops.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB VIEW 5: USER PROFILE VIEW -->
+      <section class="view-tab" id="view-profile">
+        <div class="profile-edit-grid">
+          <!-- Left side: Avatar selection -->
+          <div class="avatar-selector-panel glass-panel">
+            <h3>Profile Avatar</h3>
+            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 20px;">Select a profile icon character</p>
+            <div class="profile-avatar-container" style="width: 120px; height: 120px; margin-bottom: 20px;">
+              <img id="profile-avatar-large" src="assets/avatar1.svg" alt="Avatar" class="profile-avatar">
+            </div>
+            <div class="avatar-grid" id="profile-avatar-options">
+              <!-- Injected by app.js avatar options -->
+            </div>
+          </div>
+          
+          <!-- Right side: details form -->
+          <div class="profile-fields-panel glass-panel">
+            <h3>Profile Specifications</h3>
+            <form id="profile-edit-form" style="margin-top: 20px;">
+              <div class="form-group">
+                <label class="form-label" for="profile-name-input">Display Name</label>
+                <input type="text" id="profile-name-input" class="form-control" required>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="profile-bio-input">Biography</label>
+                <textarea id="profile-bio-input" class="form-control" style="resize: vertical; height: 80px;" placeholder="Tell us about yourself..."></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label" for="profile-location-input">Location</label>
+                <input type="text" id="profile-location-input" class="form-control" placeholder="e.g. Hyderabad, Bangalore, Mumbai">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-skills-input">Skills <span style="font-weight: normal; color: var(--text-muted);">(Comma separated)</span></label>
+                <input type="text" id="profile-skills-input" class="form-control" placeholder="e.g. designing, coding, photography">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profile-interests-input">Interests <span style="font-weight: normal; color: var(--text-muted);">(Comma separated)</span></label>
+                <input type="text" id="profile-interests-input" class="form-control" placeholder="e.g. ai, music, food, travel">
+              </div>
+              
+              <button type="submit" class="btn btn-primary" style="margin-top: 10px; width: 100px;">Save changes</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB VIEW 6: SETTINGS -->
+      <section class="view-tab" id="view-settings">
+        <!-- Theme customizations -->
+        <div class="glass-panel" style="padding: 30px; margin-bottom: 30px;">
+          <div class="settings-section">
+            <h3>Interface Styling</h3>
+            <p>Select your favorite interface theme colors. Colors will apply dynamically to all components.</p>
+            <div class="theme-options">
+              <div class="theme-btn active" data-theme="cyan">
+                <div class="color-dot" style="background: #00f2fe;"></div>
+                Neon Cyan
+              </div>
+              <div class="theme-btn" data-theme="purple">
+                <div class="color-dot" style="background: #9b5de5;"></div>
+                Neon Purple
+              </div>
+              <div class="theme-btn" data-theme="emerald">
+                <div class="color-dot" style="background: #00ff87;"></div>
+                Neon Emerald
+              </div>
+              <div class="theme-btn" data-theme="orange">
+                <div class="color-dot" style="background: #ff5e62;"></div>
+                Neon Orange
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database admin/seeding functions -->
+        <div class="glass-panel" style="padding: 30px;">
+          <div class="settings-section" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+            <h3 style="color: var(--accent-orange);">Admin Database Tools</h3>
+            <p>Initialize or reset the graph network structure. Seeding will wipe out the current database data and populate a network of 10 users and 14 friendships (representing the standard test topology, e.g. Alice, Bob, Carol, David, etc.) with passwords preset to 'password123'.</p>
+            <button class="btn btn-danger" id="btn-seed-db" style="box-shadow: 0 0 10px rgba(255, 94, 98, 0.15);">
+              Reset & Seed Graph Database
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Load Auth validator script first -->
+  <script src="js/auth.js"></script>
+  
+  <!-- Graph drawing vis-network wrapper script -->
+  <script src="js/graph.js"></script>
+
+  <!-- Load dynamic App control script -->
+  <script src="js/app.js"></script>
+  
+</body>
+</html>
